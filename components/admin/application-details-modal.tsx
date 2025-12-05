@@ -71,6 +71,80 @@ type Props = {
 }
 
 export function ApplicationDetailsModal({ application, onClose }: Props) {
+  // Helper function to get the correct Cloudinary URL for PDFs
+  const getPdfUrl = (url: string, forDownload: boolean = false) => {
+    if (!url.includes('cloudinary.com')) return url
+    
+    // Check if URL already has transformations
+    if (url.includes('/fl_')) {
+      return url
+    }
+    
+    // For viewing, use original URL (works for both image and raw uploads)
+    if (!forDownload) {
+      return url
+    }
+    
+    // For downloading, add fl_attachment transformation
+    // Format: .../upload/fl_attachment/v{version}/...
+    const downloadUrl = url.replace(/\/(v\d+)\//, '/fl_attachment/$1/')
+    return downloadUrl
+  }
+
+  // Download handler for PDFs
+  const handleDownload = async (url: string, filename: string) => {
+    try {
+      // First try with fl_attachment flag
+      const downloadUrl = getPdfUrl(url, true)
+      
+      // Fetch the file
+      const response = await fetch(downloadUrl, {
+        method: 'GET',
+        mode: 'cors',
+      })
+      
+      if (!response.ok) {
+        // If fl_attachment fails, try original URL
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+      
+      const blob = await response.blob()
+      
+      // Create download link
+      const blobUrl = window.URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = blobUrl
+      link.download = filename.endsWith('.pdf') ? filename : `${filename}.pdf`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      window.URL.revokeObjectURL(blobUrl)
+    } catch (error) {
+      console.error('Download failed:', error)
+      // Fallback: try original URL directly
+      try {
+        const response = await fetch(url, { method: 'GET', mode: 'cors' })
+        if (response.ok) {
+          const blob = await response.blob()
+          const blobUrl = window.URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = blobUrl
+          link.download = filename.endsWith('.pdf') ? filename : `${filename}.pdf`
+          document.body.appendChild(link)
+          link.click()
+          document.body.removeChild(link)
+          window.URL.revokeObjectURL(blobUrl)
+        } else {
+          // Last resort: open in new tab
+          window.open(url, '_blank')
+        }
+      } catch (fallbackError) {
+        console.error('Fallback download also failed:', fallbackError)
+        window.open(url, '_blank')
+      }
+    }
+  }
+
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
@@ -297,18 +371,41 @@ export function ApplicationDetailsModal({ application, onClose }: Props) {
                 Uploaded Documents
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                {application.documents.map((doc) => (
-                  <a
-                    key={doc.id}
-                    href={doc.path}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-white rounded-lg p-3 border border-gray-200 hover:border-maroon-300 hover:bg-maroon-50 transition-colors"
-                  >
-                    <p className="font-medium text-sm text-maroon-700 capitalize">{doc.type.replace(/_/g, " ").toLowerCase()}</p>
-                    <p className="text-xs text-gray-500 truncate">{doc.filename}</p>
-                  </a>
-                ))}
+                {application.documents.map((doc) => {
+                  // Check if document is a PDF
+                  const isPdf = doc.path.toLowerCase().endsWith('.pdf') || doc.filename.toLowerCase().endsWith('.pdf')
+                  
+                  // Get the correct URL for viewing (raw/upload for PDFs)
+                  const viewUrl = isPdf ? getPdfUrl(doc.path, false) : doc.path
+                  
+                  return (
+                    <div
+                      key={doc.id}
+                      className="bg-white rounded-lg p-3 border border-gray-200 hover:border-maroon-300 hover:bg-maroon-50 transition-colors"
+                    >
+                      <p className="font-medium text-sm text-maroon-700 capitalize mb-1">{doc.type.replace(/_/g, " ").toLowerCase()}</p>
+                      <p className="text-xs text-gray-500 truncate mb-2">{doc.filename}</p>
+                      <div className="flex gap-2">
+                        <a
+                          href={viewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs px-2 py-1 bg-maroon-100 text-maroon-700 rounded hover:bg-maroon-200 transition-colors"
+                        >
+                          View
+                        </a>
+                        {isPdf && (
+                          <button
+                            onClick={() => handleDownload(doc.path, doc.filename)}
+                            className="text-xs px-2 py-1 bg-forest-100 text-forest-700 rounded hover:bg-forest-200 transition-colors"
+                          >
+                            Download
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             </div>
           )}
