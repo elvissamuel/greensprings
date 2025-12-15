@@ -10,6 +10,7 @@ type ApplicationWithRelations = Prisma.ApplicationGetPayload<{
     academicYear: true
     payment: true
     documents: true
+    parents: true
   }
 }>
 
@@ -30,6 +31,8 @@ export function DownloadApplicationsButton({ applications }: DownloadApplication
       "Student First Name",
       "Student Last Name",
       "Year Applied For",
+      "Email",
+      "Phone",
       "Campus",
       "Academic Year",
       "Status",
@@ -39,6 +42,24 @@ export function DownloadApplicationsButton({ applications }: DownloadApplication
       "Submitted Date",
       "Created Date",
     ]
+
+    // Helper function to get primary contact email
+    const getPrimaryEmail = (parents: typeof applications[0]["parents"]) => {
+      if (!parents || parents.length === 0) return ""
+      const guardian = parents.find((p) => p.type === "GUARDIAN")
+      const mother = parents.find((p) => p.type === "MOTHER")
+      const father = parents.find((p) => p.type === "FATHER")
+      return guardian?.email || mother?.email || father?.email || parents.find((p) => p.email)?.email || ""
+    }
+
+    // Helper function to get primary contact phone
+    const getPrimaryPhone = (parents: typeof applications[0]["parents"]) => {
+      if (!parents || parents.length === 0) return ""
+      const guardian = parents.find((p) => p.type === "GUARDIAN")
+      const mother = parents.find((p) => p.type === "MOTHER")
+      const father = parents.find((p) => p.type === "FATHER")
+      return guardian?.mobilePhone || mother?.mobilePhone || father?.mobilePhone || parents.find((p) => p.mobilePhone)?.mobilePhone || ""
+    }
 
     // Convert applications to CSV rows
     const rows = applications.map((app) => {
@@ -63,6 +84,8 @@ export function DownloadApplicationsButton({ applications }: DownloadApplication
         app.applicant?.firstName || "",
         app.applicant?.lastName || "",
         app.applicant?.yearAppliedFor || "",
+        getPrimaryEmail(app.parents),
+        getPrimaryPhone(app.parents),
         app.campus?.name || "",
         app.academicYear?.year || "",
         app.status.replace("_", " "),

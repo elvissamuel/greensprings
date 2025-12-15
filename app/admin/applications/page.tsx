@@ -16,6 +16,7 @@ type ApplicationWithRelations = Prisma.ApplicationGetPayload<{
     academicYear: true
     payment: true
     documents: true
+    parents: true
   }
 }>
 
@@ -35,6 +36,7 @@ export default async function AdminApplicationsPage() {
         academicYear: true,
         payment: true,
         documents: true,
+        parents: true,
       },
       orderBy: {
         createdAt: "desc",
@@ -129,6 +131,12 @@ export default async function AdminApplicationsPage() {
                       Student Name
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                      Email
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                      Phone
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                       Campus
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
@@ -166,6 +174,26 @@ export default async function AdminApplicationsPage() {
                           </p>
                           <p className="text-xs text-gray-500">{app.applicant?.yearAppliedFor}</p>
                         </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {(() => {
+                          // Get email from guardian first, then mother, then father, then any parent
+                          const guardian = app.parents?.find((p) => p.type === "GUARDIAN")
+                          const mother = app.parents?.find((p) => p.type === "MOTHER")
+                          const father = app.parents?.find((p) => p.type === "FATHER")
+                          const email = guardian?.email || mother?.email || father?.email || app.parents?.find((p) => p.email)?.email || "N/A"
+                          return email
+                        })()}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {(() => {
+                          // Get phone from guardian first, then mother, then father, then any parent
+                          const guardian = app.parents?.find((p) => p.type === "GUARDIAN")
+                          const mother = app.parents?.find((p) => p.type === "MOTHER")
+                          const father = app.parents?.find((p) => p.type === "FATHER")
+                          const phone = guardian?.mobilePhone || mother?.mobilePhone || father?.mobilePhone || app.parents?.find((p) => p.mobilePhone)?.mobilePhone || "N/A"
+                          return phone
+                        })()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                         {app.campus.name}
