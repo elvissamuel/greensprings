@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
       data: {
         campusId: data.campusId,
         academicYearId: data.academicYearId,
-        applyingAs: data.applyingAs,
+        applyingAs: data.applyingAs || "new_student", // Default to "new_student" if not provided
         status: "pending",
         applicant: {
           create: {

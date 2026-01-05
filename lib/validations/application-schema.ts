@@ -97,7 +97,7 @@ export const applicationFormSchema = z
   .object({
     campusId: z.string().min(1, "Campus is required"),
     academicYearId: z.string().min(1, "Academic year is required"),
-    applyingAs: z.string().min(1, "Applying as is required"),
+    applyingAs: z.string().optional().or(z.literal("")),
     student: studentSchema,
     schools: z
       .array(schoolRecordSchema)
