@@ -45,7 +45,18 @@ async function main() {
     },
   })
 
-  console.log("✅ Campuses created:", anthonyCampus.name, lekki1Campus.name)
+  const ikoyiCampus = await prisma.campus.upsert({
+    where: { name: "Ikoyi Campus" },
+    update: {},
+    create: {
+      name: "Ikoyi Campus",
+      location: "Ikoyi, Lagos",
+      fee: 5000000, // ₦50,000.00 in kobo
+      active: true,
+    },
+  })
+
+  console.log("✅ Campuses created:", anthonyCampus.name, lekki1Campus.name, ikoyiCampus.name)
 
   // Create academic years
   const currentYear = await prisma.academicYear.upsert({

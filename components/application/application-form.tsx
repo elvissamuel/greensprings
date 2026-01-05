@@ -338,16 +338,13 @@ export default function ApplicationForm({ campuses, academicYears, leadContact, 
     switch (currentStep) {
       case 0: // Application Info
         // Check required fields manually
-        if (!formValues.campusId || !formValues.academicYearId || !formValues.applyingAs) {
+        if (!formValues.campusId || !formValues.academicYearId) {
           isValid = false
           if (!formValues.campusId) {
             methods.setError("campusId", { type: "required", message: "Campus is required" })
           }
           if (!formValues.academicYearId) {
             methods.setError("academicYearId", { type: "required", message: "Academic Year is required" })
-          }
-          if (!formValues.applyingAs) {
-            methods.setError("applyingAs", { type: "required", message: "Applying As is required" })
           }
         } else {
           isValid = true

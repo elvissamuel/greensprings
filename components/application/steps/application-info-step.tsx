@@ -57,7 +57,7 @@ export function ApplicationInfoStep({ campuses, academicYears }: Props) {
         </select>
       </FormField>
 
-      <FormField label="Applying As" error={errors.applyingAs?.message as string} required>
+      {/* <FormField label="Applying As" error={errors.applyingAs?.message as string} required>
         <select
           {...register("applyingAs")}
           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon-600 focus:border-transparent"
@@ -66,7 +66,7 @@ export function ApplicationInfoStep({ campuses, academicYears }: Props) {
           <option value="day_student">Day Student</option>
           <option value="boarding_student">Boarding Student</option>
         </select>
-      </FormField>
+      </FormField> */}
     </div>
   )
 }
