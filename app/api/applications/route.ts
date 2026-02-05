@@ -52,6 +52,10 @@ export async function POST(request: NextRequest) {
         academicYearId: data.academicYearId,
         applyingAs: data.applyingAs || "new_student", // Default to "new_student" if not provided
         status: "pending",
+        schoolLinks: data.additional?.linksToSchool || null,
+        hearAboutUs: data.additional?.howDidYouHear || null,
+        otherSchools: data.additional?.otherSchools || null,
+        medicalInstructions: data.medical?.medicalInstructions || null,
         applicant: {
           create: {
             firstName: data.student.firstName,

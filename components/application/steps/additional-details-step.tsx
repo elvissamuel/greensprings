@@ -147,6 +147,18 @@ export function AdditionalDetailsStep() {
           <option value="other">Other</option>
         </select>
       </FormField>
+
+      <FormField
+        label="Other Schools Considered"
+        error={(errors.additional as any)?.otherSchools?.message as string}
+      >
+        <textarea
+          {...register("additional.otherSchools")}
+          rows={3}
+          placeholder="List any other schools you are considering or have applied to"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon-600 focus:border-transparent"
+        />
+      </FormField>
     </div>
   )
 }

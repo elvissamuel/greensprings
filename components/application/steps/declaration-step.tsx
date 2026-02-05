@@ -15,10 +15,15 @@ export function DeclarationStep() {
       <div className="bg-amber-50 border-2 border-amber-300 rounded-lg p-6">
         <h3 className="font-bold text-amber-900 mb-4 text-lg">Important: Data Protection & School Policies</h3>
         <p className="text-amber-900 mb-4 leading-relaxed">
-          By submitting this application you consent to storage and processing of supplied personal data in accordance
-          with the Nigerian Data Protection Regulation (NDPR, 2019). Greensprings School maintains a zero-tolerance
-          policy for abuse, violence, discrimination and bullying. Parents give permission for child images to be used
-          by the school unless a written opt-out is submitted.
+          Greensprings School shall ensure that our school environment is conducive for the welfare and education of
+          children in our care. Every action and decision taken by the school will be made in consideration of what is
+          in the child&apos;s best interest and relevant to local and international policies. The school adopts a
+          zero-tolerance policy for any act of child abuse, violence, discrimination and bullying.
+        </p>
+        <p className="text-amber-900 leading-relaxed">
+          Also, in order to provide our services, we need to process certain personal data. We are committed to
+          protecting the rights and data of individuals in accordance with data protection legislation, including the
+          guiding principles set out in the Nigerian Data Protection Regulation, 2019 (NDPR).
         </p>
       </div>
 

@@ -53,6 +53,7 @@ const parentSchema = z.object({
   companyName: z.string().max(200).optional().or(z.literal("")),
   companyAddress: z.string().max(500).optional().or(z.literal("")),
   nin: z.string().max(50).optional().or(z.literal("")),
+  relationshipToStudent: z.string().max(200).optional().or(z.literal("")),
 })
 
 // School record schema
@@ -73,6 +74,7 @@ const medicalSchema = z.object({
   medications: z.string().max(1000).optional().or(z.literal("")),
   doctorName: z.string().max(200).optional().or(z.literal("")),
   doctorPhone: z.string().max(50).optional().or(z.literal("")),
+  medicalInstructions: z.string().max(1000).optional().or(z.literal("")),
 })
 
 // Additional details schema
@@ -80,6 +82,7 @@ const additionalSchema = z.object({
   linksToSchool: z.string().max(200).optional().or(z.literal("")),
   linksToSchoolOther: z.string().max(500).optional().or(z.literal("")),
   howDidYouHear: z.string().max(200).optional().or(z.literal("")),
+  otherSchools: z.string().max(1000).optional().or(z.literal("")),
 })
 
 // Declaration schema

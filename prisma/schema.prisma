@@ -49,6 +49,10 @@ model Application {
   academicYear   AcademicYear  @relation(fields: [academicYearId], references: [id])
   submittedAt    DateTime?
   deletedAt      DateTime?
+  schoolLinks    String? // Links to schools
+  hearAboutUs    String? // How did you hear about us?
+  otherSchools   String? // Other Schools considered
+  medicalInstructions String? // Parent's instruction for medical
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   applicant      Applicant?
@@ -107,6 +111,7 @@ model Parent {
   companyName       String?
   companyAddress    String?
   nin               String? // National Identification Number
+  relationshipToStudent String? // Relationship to student (for guardians)
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
 
