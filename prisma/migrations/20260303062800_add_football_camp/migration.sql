@@ -1,5 +1,5 @@
 -- AlterTable
-ALTER TABLE "Parent" ADD COLUMN     "relationshipToStudent" TEXT;
+-- ALTER TABLE "Parent" ADD COLUMN     "relationshipToStudent" TEXT;
 
 -- CreateTable
 CREATE TABLE "FootballCampRegistration" (
