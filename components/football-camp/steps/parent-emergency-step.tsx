@@ -7,12 +7,13 @@ export function ParentEmergencyStep() {
   const {
     register,
     watch,
+    setValue,
     formState: { errors },
   } = useFormContext()
 
   const fieldErrors = errors as any
-  const hasAllergies = watch("hasAllergies")
-  const takingMedication = watch("takingMedication")
+  const hasAllergies = watch("hasAllergies") === true
+  const takingMedication = watch("takingMedication") === true
 
   return (
     <div className="space-y-6">
@@ -61,19 +62,36 @@ export function ParentEmergencyStep() {
       </div>
 
       <div className="space-y-4">
-        <div className="flex items-start gap-3">
-          <input
-            id="hasAllergies"
-            type="checkbox"
-            {...register("hasAllergies")}
-            className="mt-1 h-4 w-4 text-maroon-700 border-gray-300 rounded focus:ring-maroon-500"
-          />
-          <div className="flex-1">
-            <label htmlFor="hasAllergies" className="text-sm font-medium text-gray-900">
-              Does your child have any allergies we need to be aware of?
+        <FormField
+          label="Does your child have any allergies we need to be aware of?"
+          error={fieldErrors?.hasAllergies?.message as string}
+        >
+          <div className="flex flex-wrap gap-4 pt-1">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                name="hasAllergies"
+                checked={hasAllergies}
+                onChange={() => setValue("hasAllergies", true, { shouldValidate: true })}
+                className="h-4 w-4 text-maroon-700 border-gray-300 focus:ring-maroon-500"
+              />
+              <span className="text-sm font-medium text-gray-900">Yes</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                name="hasAllergies"
+                checked={!hasAllergies}
+                onChange={() => {
+                  setValue("hasAllergies", false, { shouldValidate: true })
+                  setValue("allergiesDescription", "", { shouldValidate: true })
+                }}
+                className="h-4 w-4 text-maroon-700 border-gray-300 focus:ring-maroon-500"
+              />
+              <span className="text-sm font-medium text-gray-900">No</span>
             </label>
           </div>
-        </div>
+        </FormField>
 
         {hasAllergies && (
           <FormField
@@ -90,22 +108,36 @@ export function ParentEmergencyStep() {
       </div>
 
       <div className="space-y-4">
-        <div className="flex items-start gap-3">
-          <input
-            id="takingMedication"
-            type="checkbox"
-            {...register("takingMedication")}
-            className="mt-1 h-4 w-4 text-maroon-700 border-gray-300 rounded focus:ring-maroon-500"
-          />
-          <div className="flex-1">
-            <label
-              htmlFor="takingMedication"
-              className="text-sm font-medium text-gray-900"
-            >
-              Is your child taking any medication?
+        <FormField
+          label="Is your child taking any medication?"
+          error={fieldErrors?.takingMedication?.message as string}
+        >
+          <div className="flex flex-wrap gap-4 pt-1">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                name="takingMedication"
+                checked={takingMedication}
+                onChange={() => setValue("takingMedication", true, { shouldValidate: true })}
+                className="h-4 w-4 text-maroon-700 border-gray-300 focus:ring-maroon-500"
+              />
+              <span className="text-sm font-medium text-gray-900">Yes</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="radio"
+                name="takingMedication"
+                checked={!takingMedication}
+                onChange={() => {
+                  setValue("takingMedication", false, { shouldValidate: true })
+                  setValue("medications", "", { shouldValidate: true })
+                }}
+                className="h-4 w-4 text-maroon-700 border-gray-300 focus:ring-maroon-500"
+              />
+              <span className="text-sm font-medium text-gray-900">No</span>
             </label>
           </div>
-        </div>
+        </FormField>
 
         {takingMedication && (
           <FormField
@@ -123,11 +155,13 @@ export function ParentEmergencyStep() {
 
       <div className="border-t border-gray-200 pt-4 space-y-4">
         <h3 className="text-lg font-semibold text-gray-900">Emergency Contact</h3>
+        <p className="text-sm text-gray-600">
+          Optional. You can leave this section blank and continue.
+        </p>
 
         <FormField
           label="Emergency Contact Name (if different from Parent/Guardian)"
           error={fieldErrors?.emergencyContactName?.message as string}
-          required
         >
           <input
             type="text"
@@ -140,7 +174,6 @@ export function ParentEmergencyStep() {
           <FormField
             label="Relationship to Child"
             error={fieldErrors?.emergencyContactRelationship?.message as string}
-            required
           >
             <input
               type="text"
@@ -152,7 +185,6 @@ export function ParentEmergencyStep() {
           <FormField
             label="Phone Number of the Emergency Contact"
             error={fieldErrors?.emergencyContactPhone?.message as string}
-            required
           >
             <input
               type="tel"
@@ -165,7 +197,6 @@ export function ParentEmergencyStep() {
         <FormField
           label="Home Address of the Emergency Contact"
           error={fieldErrors?.emergencyContactAddress?.message as string}
-          required
         >
           <textarea
             {...register("emergencyContactAddress")}

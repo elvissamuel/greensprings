@@ -50,7 +50,7 @@ export function FootballCampForm() {
       consentCodeOfConduct: false,
       consentPersonalProperty: false,
       consentPhotoMedia: false,
-      registrationOption: "",
+      registrationOption: "Early Bird Offer",
       addBusService: false,
     },
   })
@@ -79,10 +79,6 @@ export function FootballCampForm() {
         "allergiesDescription",
         "takingMedication",
         "medications",
-        "emergencyContactName",
-        "emergencyContactRelationship",
-        "emergencyContactAddress",
-        "emergencyContactPhone",
       ]
     } else if (currentStep === 2) {
       fieldsToValidate = [

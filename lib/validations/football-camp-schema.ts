@@ -36,19 +36,10 @@ export const footballCampFormSchema = z.object({
   takingMedication: z.boolean().default(false),
   medications: z.string().max(1000).optional().or(z.literal("")),
 
-  emergencyContactName: z.string().min(1, "Emergency contact name is required").max(200),
-  emergencyContactRelationship: z
-    .string()
-    .min(1, "Relationship to child is required")
-    .max(100),
-  emergencyContactAddress: z
-    .string()
-    .min(1, "Emergency contact address is required")
-    .max(500),
-  emergencyContactPhone: z
-    .string()
-    .min(1, "Emergency contact phone number is required")
-    .max(50),
+  emergencyContactName: z.string().max(200).optional().or(z.literal("")),
+  emergencyContactRelationship: z.string().max(100).optional().or(z.literal("")),
+  emergencyContactAddress: z.string().max(500).optional().or(z.literal("")),
+  emergencyContactPhone: z.string().max(50).optional().or(z.literal("")),
 
   confirmParentalResponsibility: z.boolean().refine((val) => val === true, {
     message:
@@ -79,6 +70,51 @@ export const footballCampFormSchema = z.object({
   registrationOption: z.string().min(1, "Please select a registration option"),
   addBusService: z.boolean().default(false),
 })
+  .superRefine((data, ctx) => {
+    const fields = {
+      emergencyContactName: data.emergencyContactName?.trim() || "",
+      emergencyContactRelationship: data.emergencyContactRelationship?.trim() || "",
+      emergencyContactAddress: data.emergencyContactAddress?.trim() || "",
+      emergencyContactPhone: data.emergencyContactPhone?.trim() || "",
+    }
+
+    const anyProvided =
+      !!fields.emergencyContactName ||
+      !!fields.emergencyContactRelationship ||
+      !!fields.emergencyContactAddress ||
+      !!fields.emergencyContactPhone
+
+    if (!anyProvided) return
+
+    if (!fields.emergencyContactName) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["emergencyContactName"],
+        message: "Emergency contact name is required",
+      })
+    }
+    if (!fields.emergencyContactRelationship) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["emergencyContactRelationship"],
+        message: "Relationship to child is required",
+      })
+    }
+    if (!fields.emergencyContactAddress) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["emergencyContactAddress"],
+        message: "Emergency contact address is required",
+      })
+    }
+    if (!fields.emergencyContactPhone) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["emergencyContactPhone"],
+        message: "Emergency contact phone number is required",
+      })
+    }
+  })
 
 export type FootballCampFormData = z.infer<typeof footballCampFormSchema>
 
