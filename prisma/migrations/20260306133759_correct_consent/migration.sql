@@ -5,4 +5,4 @@ ALTER COLUMN "emergencyContactAddress" DROP NOT NULL,
 ALTER COLUMN "emergencyContactPhone" DROP NOT NULL;
 
 -- AlterTable
-ALTER TABLE "Parent" ADD COLUMN     "relationshipToStudent" TEXT;
+-- ALTER TABLE "Parent" ADD COLUMN     "relationshipToStudent" TEXT;
