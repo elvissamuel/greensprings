@@ -192,10 +192,10 @@ model FootballCampRegistration {
   allergiesDescription             String?
   takingMedication                 Boolean  @default(false)
   medications                      String?
-  emergencyContactName             String?
-  emergencyContactRelationship     String?
-  emergencyContactAddress          String?
-  emergencyContactPhone            String?
+  emergencyContactName             String
+  emergencyContactRelationship     String
+  emergencyContactAddress          String
+  emergencyContactPhone            String
   confirmParentalResponsibility    Boolean  @default(false)
   confirmIndemnity                 Boolean  @default(false)
   consentAssumptionOfRisk         Boolean  @default(false)

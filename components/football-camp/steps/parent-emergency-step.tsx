@@ -156,12 +156,13 @@ export function ParentEmergencyStep() {
       <div className="border-t border-gray-200 pt-4 space-y-4">
         <h3 className="text-lg font-semibold text-gray-900">Emergency Contact</h3>
         <p className="text-sm text-gray-600">
-          Optional. You can leave this section blank and continue.
+          Please provide an emergency contact we can reach quickly during the camp.
         </p>
 
         <FormField
           label="Emergency Contact Name (if different from Parent/Guardian)"
           error={fieldErrors?.emergencyContactName?.message as string}
+          required
         >
           <input
             type="text"
@@ -174,6 +175,7 @@ export function ParentEmergencyStep() {
           <FormField
             label="Relationship to Child"
             error={fieldErrors?.emergencyContactRelationship?.message as string}
+            required
           >
             <input
               type="text"
@@ -185,6 +187,7 @@ export function ParentEmergencyStep() {
           <FormField
             label="Phone Number of the Emergency Contact"
             error={fieldErrors?.emergencyContactPhone?.message as string}
+            required
           >
             <input
               type="tel"
@@ -197,6 +200,7 @@ export function ParentEmergencyStep() {
         <FormField
           label="Home Address of the Emergency Contact"
           error={fieldErrors?.emergencyContactAddress?.message as string}
+          required
         >
           <textarea
             {...register("emergencyContactAddress")}

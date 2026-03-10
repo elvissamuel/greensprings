@@ -50,7 +50,7 @@ export function FootballCampForm() {
       consentCodeOfConduct: false,
       consentPersonalProperty: false,
       consentPhotoMedia: false,
-      registrationOption: "Early Bird Offer",
+      registrationOption: "",
       addBusService: false,
     },
   })
@@ -79,6 +79,10 @@ export function FootballCampForm() {
         "allergiesDescription",
         "takingMedication",
         "medications",
+        "emergencyContactName",
+        "emergencyContactRelationship",
+        "emergencyContactAddress",
+        "emergencyContactPhone",
       ]
     } else if (currentStep === 2) {
       fieldsToValidate = [
@@ -146,6 +150,32 @@ export function FootballCampForm() {
     } finally {
       setIsSubmitting(false)
     }
+  }
+
+  if (submissionSuccess) {
+    return (
+      <div className="bg-white rounded-xl shadow-sm border border-green-200 p-8 max-w-3xl mx-auto text-center">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
+          <span className="text-2xl text-green-600">✓</span>
+        </div>
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">Registration complete</h2>
+        <p className="text-sm text-gray-700 mb-6">
+          Thank you for your registration, do remember the Early Bird ticket closes on 16th of
+          March.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            methods.reset()
+            setCurrentStep(0)
+            setSubmissionSuccess(false)
+          }}
+          className="inline-flex items-center justify-center rounded-lg bg-maroon-800 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-maroon-900"
+        >
+          Back to Form
+        </button>
+      </div>
+    )
   }
 
   return (
@@ -225,12 +255,6 @@ export function FootballCampForm() {
               )}
             </div>
 
-            {submissionSuccess && (
-              <div className="mt-6 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800">
-                Thank you! Your football camp registration has been received. A member of our
-                team will contact you shortly to confirm your spot.
-              </div>
-            )}
           </div>
         </div>
       </form>
