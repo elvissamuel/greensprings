@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma"
 import { formatCurrency } from "@/lib/utils"
 import { AdminHeader } from "@/components/admin/admin-header"
 import { ApplicationActions } from "@/components/admin/application-actions"
+import { DownloadApplicationsButton } from "@/components/admin/download-applications-button"
 import { Prisma } from "@prisma/client"
 
 // Disable caching for this page to ensure fresh data
@@ -15,6 +16,7 @@ type ApplicationWithRelations = Prisma.ApplicationGetPayload<{
     academicYear: true
     payment: true
     documents: true
+    parents: true
   }
 }>
 
@@ -34,6 +36,7 @@ export default async function AdminApplicationsPage() {
         academicYear: true,
         payment: true,
         documents: true,
+        parents: true,
       },
       orderBy: {
         createdAt: "desc",
@@ -79,6 +82,7 @@ export default async function AdminApplicationsPage() {
               )}
             </div>
             <div className="flex items-center gap-3">
+              <DownloadApplicationsButton applications={applications} />
               <a
                 href="/admin/leads"
                 className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
@@ -118,10 +122,19 @@ export default async function AdminApplicationsPage() {
                 <thead className="bg-gray-50 border-b border-gray-200">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
-                      Application ID
+                      S/N
                     </th>
+                    {/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                      Application ID
+                    </th> */}
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                       Student Name
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                      Email
+                    </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                      Phone
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                       Campus
@@ -144,13 +157,16 @@ export default async function AdminApplicationsPage() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {applications.map((app) => (
+                  {applications.map((app, index) => (
                     <tr key={app.id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {index + 1}
+                      </td>
+                      {/* <td className="px-6 py-4 whitespace-nowrap">
                         <span className="text-sm font-mono text-gray-900 bg-gray-100 px-2 py-1 rounded">
                           {app.id.slice(0, 8)}
                         </span>
-                      </td>
+                      </td> */}
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div>
                           <p className="text-sm font-medium text-gray-900">
@@ -158,6 +174,26 @@ export default async function AdminApplicationsPage() {
                           </p>
                           <p className="text-xs text-gray-500">{app.applicant?.yearAppliedFor}</p>
                         </div>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {(() => {
+                          // Get email from guardian first, then mother, then father, then any parent
+                          const guardian = app.parents?.find((p) => p.type === "GUARDIAN")
+                          const mother = app.parents?.find((p) => p.type === "MOTHER")
+                          const father = app.parents?.find((p) => p.type === "FATHER")
+                          const email = guardian?.email || mother?.email || father?.email || app.parents?.find((p) => p.email)?.email || "N/A"
+                          return email
+                        })()}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+                        {(() => {
+                          // Get phone from guardian first, then mother, then father, then any parent
+                          const guardian = app.parents?.find((p) => p.type === "GUARDIAN")
+                          const mother = app.parents?.find((p) => p.type === "MOTHER")
+                          const father = app.parents?.find((p) => p.type === "FATHER")
+                          const phone = guardian?.mobilePhone || mother?.mobilePhone || father?.mobilePhone || app.parents?.find((p) => p.mobilePhone)?.mobilePhone || "N/A"
+                          return phone
+                        })()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                         {app.campus.name}

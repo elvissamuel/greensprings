@@ -156,6 +156,7 @@ export default function ApplicationForm({ campuses, academicYears, leadContact, 
           companyName: "",
           companyAddress: "",
           nin: "",
+          relationshipToStudent: "",
         },
       },
       medical: {
@@ -167,11 +168,13 @@ export default function ApplicationForm({ campuses, academicYears, leadContact, 
         medications: "",
         doctorName: "",
         doctorPhone: "",
+        medicalInstructions: "",
       },
       additional: {
         linksToSchool: "",
         linksToSchoolOther: "",
         howDidYouHear: "",
+        otherSchools: "",
       },
       declaration: {
         agreeToTerms: false,
@@ -338,16 +341,13 @@ export default function ApplicationForm({ campuses, academicYears, leadContact, 
     switch (currentStep) {
       case 0: // Application Info
         // Check required fields manually
-        if (!formValues.campusId || !formValues.academicYearId || !formValues.applyingAs) {
+        if (!formValues.campusId || !formValues.academicYearId) {
           isValid = false
           if (!formValues.campusId) {
             methods.setError("campusId", { type: "required", message: "Campus is required" })
           }
           if (!formValues.academicYearId) {
             methods.setError("academicYearId", { type: "required", message: "Academic Year is required" })
-          }
-          if (!formValues.applyingAs) {
-            methods.setError("applyingAs", { type: "required", message: "Applying As is required" })
           }
         } else {
           isValid = true
@@ -595,6 +595,18 @@ export default function ApplicationForm({ campuses, academicYears, leadContact, 
       return
     }
 
+    // Validate total file size before submission (Next.js/Vercel limit is ~4.5MB)
+    const MAX_TOTAL_SIZE = 4 * 1024 * 1024 // 4MB total limit to be safe
+    const totalSize = Object.values(uploadedDocuments).reduce((sum, file) => sum + file.size, 0)
+    
+    if (totalSize > MAX_TOTAL_SIZE) {
+      const totalSizeMB = (totalSize / (1024 * 1024)).toFixed(2)
+      alert(
+        `Total file size (${totalSizeMB}MB) exceeds the limit. Please reduce file sizes or remove some documents. Maximum total size is 4MB.`
+      )
+      return
+    }
+
     isSubmittingRef.current = true
     setIsSubmitting(true)
 
@@ -614,8 +626,22 @@ export default function ApplicationForm({ campuses, academicYears, leadContact, 
       })
 
       if (!response.ok) {
-        const error = await response.json()
-        throw new Error(error.message || "Failed to submit application")
+        // Handle 413 specifically
+        if (response.status === 413) {
+          throw new Error(
+            "Request too large. Please reduce file sizes or remove some documents. Maximum total size is 4MB."
+          )
+        }
+        
+        let errorMessage = "Failed to submit application"
+        try {
+          const error = await response.json()
+          errorMessage = error.message || errorMessage
+        } catch {
+          // If response isn't JSON, use status text
+          errorMessage = response.statusText || errorMessage
+        }
+        throw new Error(errorMessage)
       }
 
       const result = await response.json()

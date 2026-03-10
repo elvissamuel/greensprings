@@ -80,7 +80,7 @@ export function ReviewStep({ formData, documents, campuses, academicYears }: Pro
           </div>
         )}
         {!formData.parents.mother.detailsNotAvailable && (
-          <div>
+          <div className="mb-3">
             <p className="text-sm font-medium text-gray-700">Mother</p>
             <p className="text-sm text-gray-600">
               {formData.parents.mother.firstName} {formData.parents.mother.lastName} -{" "}
@@ -88,7 +88,60 @@ export function ReviewStep({ formData, documents, campuses, academicYears }: Pro
             </p>
           </div>
         )}
+        {formData.parents.guardian && !formData.parents.guardian.detailsNotAvailable && formData.parents.guardian.firstName && (
+          <div>
+            <p className="text-sm font-medium text-gray-700">Guardian</p>
+            <p className="text-sm text-gray-600">
+              {formData.parents.guardian.firstName} {formData.parents.guardian.lastName} -{" "}
+              {formData.parents.guardian.mobilePhone}
+            </p>
+            {formData.parents.guardian.relationshipToStudent && (
+              <p className="text-sm text-gray-600 mt-1">
+                Relationship to Student: <span className="font-medium">{formData.parents.guardian.relationshipToStudent}</span>
+              </p>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* Additional Details */}
+      {(formData.additional?.linksToSchool || formData.additional?.howDidYouHear || formData.additional?.otherSchools) && (
+        <div className="border border-gray-200 rounded-lg p-4">
+          <h3 className="font-semibold text-gray-900 mb-3">Additional Details</h3>
+          <div className="space-y-2 text-sm">
+            {formData.additional?.linksToSchool && (
+              <div>
+                <span className="text-gray-600">Links to School:</span>
+                <span className="ml-2 font-medium">
+                  {formData.additional.linksToSchool.replace(/_/g, " ").replace(/\b\w/g, (l: string) => l.toUpperCase())}
+                </span>
+              </div>
+            )}
+            {formData.additional?.howDidYouHear && (
+              <div>
+                <span className="text-gray-600">How did you hear about us:</span>
+                <span className="ml-2 font-medium">
+                  {formData.additional.howDidYouHear.replace(/_/g, " ").replace(/\b\w/g, (l: string) => l.toUpperCase())}
+                </span>
+              </div>
+            )}
+            {formData.additional?.otherSchools && (
+              <div>
+                <span className="text-gray-600">Other Schools Considered:</span>
+                <p className="mt-1 font-medium">{formData.additional.otherSchools}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Medical Instructions */}
+      {formData.medical?.medicalInstructions && (
+        <div className="border border-gray-200 rounded-lg p-4">
+          <h3 className="font-semibold text-gray-900 mb-3">Parent's Medical Instructions</h3>
+          <p className="text-sm text-gray-700">{formData.medical.medicalInstructions}</p>
+        </div>
+      )}
 
       {/* Documents */}
       <div className="border border-gray-200 rounded-lg p-4">

@@ -24,13 +24,19 @@ export async function uploadToCloudinary(
   // Convert File to buffer if needed
   const buffer = file instanceof File ? await file.arrayBuffer() : file
   const base64 = Buffer.from(buffer).toString("base64")
-  const dataURI = `data:${file instanceof File ? file.type : "application/octet-stream"};base64,${base64}`
+  const mimeType = file instanceof File ? file.type : "application/octet-stream"
+  const dataURI = `data:${mimeType};base64,${base64}`
+
+  // Determine resource type based on file type
+  // PDFs should be uploaded as "raw" to ensure proper handling
+  const isPdf = mimeType === "application/pdf" || (file instanceof File && file.name.toLowerCase().endsWith(".pdf"))
+  const resourceType = isPdf ? "raw" : "auto"
 
   try {
     const result = await cloudinary.uploader.upload(dataURI, {
       folder,
       public_id: publicId,
-      resource_type: "auto", // Automatically detect image, video, or raw
+      resource_type: resourceType,
       allowed_formats: ["jpg", "jpeg", "png", "pdf"],
     })
 

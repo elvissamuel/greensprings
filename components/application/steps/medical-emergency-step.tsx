@@ -107,6 +107,18 @@ export function MedicalEmergencyStep() {
           />
         </FormField>
       </div>
+
+      <FormField
+        label="Parent's Instruction for Medical"
+        error={(errors.medical as any)?.medicalInstructions?.message as string}
+      >
+        <textarea
+          {...register("medical.medicalInstructions")}
+          rows={3}
+          placeholder="Any specific medical instructions or information from parents/guardians"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon-600 focus:border-transparent"
+        />
+      </FormField>
     </div>
   )
 }

@@ -155,6 +155,20 @@ export function ParentForm({ type, label }: Props) {
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
             />
           </FormField>
+
+          {type === "guardian" && (
+            <FormField
+              label="Relationship to Student"
+              error={parentErrors?.relationshipToStudent?.message as string}
+            >
+              <input
+                type="text"
+                {...register(`parents.${type}.relationshipToStudent`)}
+                placeholder="e.g., Uncle, Aunt, Grandparent, Family Friend"
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-maroon-500 focus:border-transparent"
+              />
+            </FormField>
+          )}
         </>
       )}
     </div>

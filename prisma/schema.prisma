@@ -49,6 +49,10 @@ model Application {
   academicYear   AcademicYear  @relation(fields: [academicYearId], references: [id])
   submittedAt    DateTime?
   deletedAt      DateTime?
+  schoolLinks    String? // Links to schools
+  hearAboutUs    String? // How did you hear about us?
+  otherSchools   String? // Other Schools considered
+  medicalInstructions String? // Parent's instruction for medical
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   applicant      Applicant?
@@ -107,6 +111,7 @@ model Parent {
   companyName       String?
   companyAddress    String?
   nin               String? // National Identification Number
+  relationshipToStudent String? // Relationship to student (for guardians)
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
 
@@ -167,5 +172,45 @@ model Lead {
   updatedAt   DateTime @updatedAt
 
   @@index([createdAt])
+}
+
+model FootballCampRegistration {
+  id                               String   @id @default(cuid())
+  childFullName                    String
+  childAge                         Int
+  childDateOfBirth                 DateTime
+  gender                           String
+  nationality                      String
+  currentAddress                   String
+  currentSchoolName                String
+  jerseySize                       String
+  hearAboutCamp                    String
+  parentName                       String
+  parentEmail                      String
+  parentPhone                      String
+  hasAllergies                     Boolean  @default(false)
+  allergiesDescription             String?
+  takingMedication                 Boolean  @default(false)
+  medications                      String?
+  emergencyContactName             String
+  emergencyContactRelationship     String
+  emergencyContactAddress          String
+  emergencyContactPhone            String
+  confirmParentalResponsibility    Boolean  @default(false)
+  confirmIndemnity                 Boolean  @default(false)
+  consentAssumptionOfRisk         Boolean  @default(false)
+  consentMedical                  Boolean  @default(false)
+  consentLiabilityWaiver           Boolean  @default(false)
+  consentCodeOfConduct             Boolean  @default(false)
+  consentPersonalProperty         Boolean  @default(false)
+  consentPhotoMedia               Boolean  @default(false)
+  registrationOption               String
+  addBusService                    Boolean  @default(false)
+  paymentProofUrl                  String?
+  paymentProofPublicId             String?
+  paymentProofFilename             String?
+  paymentProofMimeType             String?
+  paymentProofSize                 Int?
+  createdAt                        DateTime @default(now())
 }
 
